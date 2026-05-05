@@ -7,10 +7,8 @@ import { useBannerVisibility } from '@/hooks/use-banner-visibility';
 import { cn } from '@/lib/utils';
 
 const Banner = ({
-  url = 'https://shadcnblocks.com',
   initialVisible = true,
 }: {
-  url?: string;
   initialVisible?: boolean;
 }) => {
   const { isBannerVisible, dismissBanner } =
@@ -40,13 +38,11 @@ const Banner = ({
         <div className="flex items-center justify-between gap-4 py-3 pr-12 md:container">
           <div className="flex flex-1 items-center justify-center gap-3 sm:gap-4">
             <span className="text-primary-foreground text-center text-sm">
-              Purchase this theme on{' '}
-              <span className="font-semibold">shadcnblocks.com</span>
+              <span className="font-semibold">Kiran Pingle</span>
+              {' '}Portfolio
             </span>
-            <Button size="sm" variant="secondary" asChild>
-              <a href={url} target="_blank">
-                Get Template
-              </a>
+            <Button size="sm" variant="secondary" disabled>
+              Personal Site
             </Button>
           </div>
           <button

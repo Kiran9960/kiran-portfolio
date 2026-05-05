@@ -39,9 +39,10 @@ const AboutHero = () => {
           </p>
 
           <p>
-            Hey — I&apos;m John, a full-stack developer who loves turning ideas
-            into real, working products. I enjoy the craft of building — the
-            small details that make software feel thoughtful, fast, and alive.
+            Hey — I&apos;m Kiran Pingle, a full-stack developer who loves
+            turning ideas into real, working products. I enjoy the craft of
+            building — the small details that make software feel thoughtful,
+            fast, and alive.
           </p>
         </div>
       </div>

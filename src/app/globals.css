@@ -8,8 +8,8 @@
   /* StyleGlide */
   --display-weight: 500;
   --text-weight: 500;
-  --font-display: var(--font-funnel-sans);
-  --font-text: var(--font-funnel-sans);
+  --font-display: var(--font-geist-sans);
+  --font-text: var(--font-geist-sans);
 
   --breakpoint-xs: 40rem;
   --breakpoint-3xl: 112.5rem;
@@ -171,6 +171,15 @@
 }
 
 @layer utilities {
+  .glass-pill {
+    background: color-mix(in oklch, var(--background) 55%, transparent);
+    border: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent);
+    box-shadow:
+      0 8px 32px color-mix(in oklch, var(--foreground) 6%, transparent),
+      inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent),
+      inset 0 -1px 0 color-mix(in oklch, var(--foreground) 4%, transparent);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
   .section-padding {
     @apply py-12.5 md:py-15 lg:py-18.75;
   }

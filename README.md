@@ -1,13 +1,12 @@
-# Echo NextJS Template
+# Kiran Pingle Portfolio
 
-Echo NextJS Template is a premium template built by https://www.shadcnblocks.com
+Personal portfolio site for Kiran Pingle, built with Next.js, Tailwind CSS, and MDX-driven project/article content.
 
-- [Demo](https://echo-nextjs-template.vercel.app/)
-- [Documentation](https://docs.shadcnblocks.com/templates/getting-started)
+- [Local Development](http://localhost:3000)
 
 ## Screenshot
 
-![Echo NextJS Template screenshot](./public/og-image.jpg)
+![Kiran Pingle Portfolio screenshot](./public/og-image.jpg)
 
 ## Getting Started
 

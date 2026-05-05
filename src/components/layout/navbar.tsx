@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { GitHubIcon, XIcon } from '@/components/icons';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -16,86 +17,109 @@ import { Button } from '@/components/ui/button';
 
 const MotionLink = motion.create(Link);
 
-const iconVariants = {
-  idle: { rotate: 0, scale: 1 },
-  tap: { rotate: 12, scale: 1.1 },
-};
-
 const navItems: Array<{
   href: string;
   icon: LucideIcon;
-  tooltip: string;
+  label: string;
   ariaLabel: string;
 }> = [
-  {
-    href: '/',
-    icon: Home,
-    tooltip: 'Home',
-    ariaLabel: 'Home',
-  },
+  { href: '/', icon: Home, label: 'Home', ariaLabel: 'Home' },
   {
     href: '/projects',
     icon: GalleryVerticalEnd,
-    tooltip: 'Projects',
+    label: 'Projects',
     ariaLabel: 'Projects',
   },
-  {
-    href: '/about',
-    icon: UserRound,
-    tooltip: 'Profile',
-    ariaLabel: 'Profile',
-  },
+  { href: '/about', icon: UserRound, label: 'Profile', ariaLabel: 'Profile' },
   {
     href: '/articles',
     icon: PencilLine,
-    tooltip: 'Articles',
+    label: 'Articles',
     ariaLabel: 'Articles',
   },
 ];
 
+const liquidSpring = { type: 'spring', stiffness: 280, damping: 26, mass: 0.9 } as const;
+const tapSpring = { type: 'spring', stiffness: 400, damping: 20 } as const;
+
 const Navbar = () => {
+  const pathname = usePathname();
+
   return (
-    <header className="supports-backdrop-filter:bg-background/60 top-0 z-50 w-full backdrop-blur">
-      <nav className="container mt-5 flex items-center justify-between gap-4 md:mt-8">
-        {/* Left side - Icon buttons */}
-        <div className="flex items-center gap-3">
+    <header
+      className="sticky top-0 z-50 w-full"
+      style={{
+        WebkitBackdropFilter: 'blur(20px) saturate(160%)',
+        backdropFilter: 'blur(20px) saturate(160%)',
+        background:
+          'color-mix(in oklch, var(--background) 70%, transparent)',
+        borderBottom:
+          '1px solid color-mix(in oklch, var(--foreground) 6%, transparent)',
+        maskImage:
+          'linear-gradient(to bottom, black 60%, transparent 100%)',
+        WebkitMaskImage:
+          'linear-gradient(to bottom, black 60%, transparent 100%)',
+      }}
+    >
+      <nav className="container mt-5 flex items-center justify-between gap-4 pb-4 md:mt-8 md:pb-5">
+        {/* Left — nav items */}
+        <div className="glass-pill flex items-center gap-1 rounded-full p-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
+            const isActive = pathname === item.href;
             return (
-              <Button
+              <MotionLink
                 key={item.href}
-                variant="muted"
-                size="icon-lg"
-                className="rounded-full"
-                tooltip={item.tooltip}
-                asChild
+                href={item.href}
+                aria-label={item.ariaLabel}
+                className="relative flex items-center rounded-full px-3 py-2 outline-none"
+                whileTap={{ scale: 0.93 }}
+                transition={tapSpring}
               >
-                <MotionLink
-                  href={item.href}
-                  aria-label={item.ariaLabel}
-                  initial="idle"
-                  whileTap="tap"
-                >
-                  <motion.div
-                    variants={iconVariants}
-                    transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                {/* Liquid blob — slides between items */}
+                {isActive && (
+                  <motion.span
+                    layoutId="liquid-blob"
+                    className="absolute inset-0 rounded-full"
+                    style={{
+                      background:
+                        'color-mix(in oklch, var(--foreground) 9%, transparent)',
+                      boxShadow:
+                        'inset 0 1px 0 color-mix(in oklch, var(--foreground) 12%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--foreground) 6%, transparent)',
+                    }}
+                    transition={liquidSpring}
+                  />
+                )}
+
+                {/* Icon */}
+                <span className="relative z-10 flex items-center gap-2">
+                  <Icon className="size-4 shrink-0" />
+
+                  {/* Label expands on active */}
+                  <motion.span
+                    animate={{
+                      maxWidth: isActive ? 72 : 0,
+                      opacity: isActive ? 1 : 0,
+                    }}
+                    transition={liquidSpring}
+                    className="overflow-hidden text-sm leading-none font-medium whitespace-nowrap"
                   >
-                    <Icon className="size-5" />
-                  </motion.div>
-                </MotionLink>
-              </Button>
+                    {item.label}
+                  </motion.span>
+                </span>
+              </MotionLink>
             );
           })}
         </div>
 
-        {/* Right side - Social links */}
-        <div className="flex items-center gap-3">
+        {/* Right — social links */}
+        <div className="glass-pill flex items-center gap-1 rounded-full p-1.5">
           <ThemeToggle />
           <Button
-            variant="muted"
-            size="icon-lg"
-            className="xs:flex hidden rounded-full"
-            tooltip="Follow us on X"
+            variant="ghost"
+            size="sm"
+            className="xs:flex hidden rounded-full px-2.5"
+            tooltip="Follow on X"
             asChild
           >
             <MotionLink
@@ -103,38 +127,28 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (Twitter)"
-              initial="idle"
-              whileTap="tap"
+              whileTap={{ scale: 0.92 }}
+              transition={tapSpring}
             >
-              <motion.div
-                variants={iconVariants}
-                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-              >
-                <XIcon className="size-[18px]" />
-              </motion.div>
+              <XIcon className="size-4.5" />
             </MotionLink>
           </Button>
           <Button
-            variant="muted"
-            size="lg"
-            className="rounded-full ps-2! pe-4!"
-            tooltip="Star us on GitHub"
+            variant="ghost"
+            size="sm"
+            className="rounded-full px-2.5"
+            tooltip="Star on GitHub"
             asChild
           >
             <MotionLink
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub Stars"
-              initial="idle"
-              whileTap="tap"
+              aria-label="GitHub"
+              whileTap={{ scale: 0.92 }}
+              transition={tapSpring}
             >
-              <motion.div
-                variants={iconVariants}
-                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-              >
-                <GitHubIcon className="size-6" />
-              </motion.div>
+              <GitHubIcon className="size-5" />
               <span className="text-sm leading-none">11.2k</span>
             </MotionLink>
           </Button>
