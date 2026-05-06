@@ -42,7 +42,7 @@ const Hero = () => {
   return (
     <motion.section
       ref={sectionRef}
-      className="hero-padding container space-y-10"
+      className="hero-padding container relative space-y-10"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -71,7 +71,7 @@ const Hero = () => {
         variants={itemVariants}
         style={{ y: textY }}
       >
-        <h1 className="text-3xl md:text-4xl">Hi, I&apos;m Kiran</h1>
+        <h1 className="text-3xl md:text-4xl">Hi, I&apos;m Kiran</h1>on
         <p className="text-muted-foreground text-lg leading-none">
           Full-stack developer who loves building things from idea to launch.
         </p>

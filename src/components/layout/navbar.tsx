@@ -46,24 +46,19 @@ const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <header
-      className="sticky top-0 z-50 w-full"
-      style={{
-        WebkitBackdropFilter: 'blur(20px) saturate(160%)',
-        backdropFilter: 'blur(20px) saturate(160%)',
-        background:
-          'color-mix(in oklch, var(--background) 70%, transparent)',
-        borderBottom:
-          '1px solid color-mix(in oklch, var(--foreground) 6%, transparent)',
-        maskImage:
-          'linear-gradient(to bottom, black 60%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to bottom, black 60%, transparent 100%)',
-      }}
-    >
-      <nav className="container mt-5 flex items-center justify-between gap-4 pb-4 md:mt-8 md:pb-5">
+    <header className="fixed bottom-0 left-0 right-0 z-50 md:top-0 md:bottom-auto">
+      {/* Ambient glow behind pills */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse 70% 100% at 50% 0%, color-mix(in oklch, var(--background) 80%, transparent) 0%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+        }}
+      />
+      <nav className="container relative w-full flex items-center justify-between gap-4 pb-4 md:mt-8 md:pb-5 md:gap-6">
         {/* Left — nav items */}
-        <div className="glass-pill flex items-center gap-1 rounded-full p-1.5">
+        <div className="glass-pill flex items-center gap-1 rounded-full p-1.5 md:p-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -72,8 +67,8 @@ const Navbar = () => {
                 key={item.href}
                 href={item.href}
                 aria-label={item.ariaLabel}
-                className="relative flex items-center rounded-full px-3 py-2 outline-none"
-                whileTap={{ scale: 0.93 }}
+                className="relative flex items-center rounded-full px-4 py-2.5 outline-none hover:bg-black/5 active:bg-black/10"
+                whileTap={{ scale: 0.95 }}
                 transition={tapSpring}
               >
                 {/* Liquid blob — slides between items */}
@@ -83,17 +78,17 @@ const Navbar = () => {
                     className="absolute inset-0 rounded-full"
                     style={{
                       background:
-                        'color-mix(in oklch, var(--foreground) 9%, transparent)',
+                        'color-mix(in oklch, var(--foreground) 12%, transparent)',
                       boxShadow:
-                        'inset 0 1px 0 color-mix(in oklch, var(--foreground) 12%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--foreground) 6%, transparent)',
+                        'inset 0 1px 0 color-mix(in oklch, var(--foreground) 15%, transparent), inset 0 -1px 0 color-mix(in oklch, var(--foreground) 8%, transparent)',
                     }}
                     transition={liquidSpring}
                   />
                 )}
 
                 {/* Icon */}
-                <span className="relative z-10 flex items-center gap-2">
-                  <Icon className="size-4 shrink-0" />
+                <span className="relative z-10 flex items-center gap-2.5">
+                  <Icon className="size-5 shrink-0" />
 
                   {/* Label expands on active */}
                   <motion.span

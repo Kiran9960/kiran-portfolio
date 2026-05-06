@@ -24,7 +24,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <div> sdafsaf</div>
+     
       <SelectedWork />
       <StackGrid stack={stack} />
       <About />

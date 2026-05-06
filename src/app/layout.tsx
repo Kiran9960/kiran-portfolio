@@ -82,8 +82,24 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`flex min-h-screen flex-col antialiased ${GeistSans.variable}`}
+        className={`flex min-h-screen flex-col antialiased overflow-x-hidden ${GeistSans.variable}`}
       >
+        {/* Global dot grid background */}
+        <div className="bg-dot-grid pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />
+        {/* Global spinning conic gradient — centered top */}
+        <div
+          className="bg-conic-spin pointer-events-none fixed -z-10"
+          aria-hidden="true"
+          style={{
+            top: '-40vh',
+            left: '50%',
+            width: '140vw',
+            height: '140vw',
+            transform: 'translateX(-50%)',
+            animation: 'hero-spin 30s linear infinite',
+            filter: 'blur(60px)',
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -103,7 +119,7 @@ export default async function RootLayout({
                 className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 h-10 md:h-16"
                 aria-hidden="true"
               >
-                <div className="from-background/50 h-full w-full bg-gradient-to-t to-transparent backdrop-blur-[2px]" />
+                <div className="from-background/50 h-full w-full bg-gradient-to-top to-transparent backdrop-blur-[2px]" />
               </div>
               {/* </NavigationProvider> */}
             </TooltipProvider>
