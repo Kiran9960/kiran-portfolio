@@ -84,7 +84,7 @@ export const ThemeToggle = () => {
 
   return (
     <Button
-      variant="muted"
+      variant="ghost"
       size="icon-lg"
       className="rounded-full"
       tooltip="Toggle theme"
@@ -99,7 +99,7 @@ export const ThemeToggle = () => {
         viewBox="0 0 100 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="relative size-5"
+        className="relative size-4"
       >
         <motion.path
           variants={shineVariant}
