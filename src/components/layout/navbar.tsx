@@ -46,7 +46,7 @@ const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <header className="fixed bottom-0 left-0 right-0 z-50 md:top-0 md:bottom-auto border min-w-screen">
+    <header className="fixed bottom-0 left-0 right-0 z-50 md:top-0 md:bottom-auto  min-w-screen">
       {/* Ambient glow behind pills */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -56,9 +56,9 @@ const Navbar = () => {
           WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
         }}
       />
-      <nav className="container relative w-full flex items-center justify-center py-2 md:mt-4 md:pb-6 md:justify-end md:gap-6  ">
+      <nav className="container relative w-full flex items-center justify-center py-2 md:mt-4 md:pb-6 md:justify-center md:gap-6  ">
         {/* Left — nav items */}
-        <div className="glass-pill flex items-center gap-1 rounded-full p-1 md:p-1">
+        <motion.div layoutRoot className="glass-pill flex items-center gap-1 rounded-full p-1 md:p-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -74,8 +74,10 @@ const Navbar = () => {
                 {/* Liquid blob — slides between items */}
                 {isActive && (
                   <motion.span
-                    layoutId="liquid-blob"
+                    key={pathname}
                     className="absolute inset-0 rounded-full"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     style={{
                       background:
                         'color-mix(in oklch, var(--foreground) 12%, transparent)',
@@ -107,7 +109,7 @@ const Navbar = () => {
             );
           })}
             <ThemeToggle />
-        </div>
+        </motion.div>
       </nav>
     </header>
   );
