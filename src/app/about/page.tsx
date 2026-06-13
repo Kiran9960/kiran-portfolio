@@ -1,29 +1,31 @@
-import Link from 'next/link';
+import Link from "next/link";
 
-import { ProjectCard } from '@/components/project-card';
-import AboutFavorites from '@/components/sections/about-favorites';
-import AboutHero from '@/components/sections/about-hero';
-import { ArticlesList } from '@/components/sections/latest-writing';
-import { StackGrid } from '@/components/stack-grid';
-import { getAllArticles } from '@/lib/articles';
-import { getAllProjects } from '@/lib/projects';
+import { ProjectCard } from "@/components/project-card";
+import AboutFavorites from "@/components/sections/about-favorites";
+import AboutHero from "@/components/sections/about-hero";
+import { ArticlesList } from "@/components/sections/latest-writing";
+import { StackGrid } from "@/components/stack-grid";
+import { getAllArticles } from "@/lib/articles";
+import { getAllProjects } from "@/lib/projects";
 
 const MY_STACK = [
-  'typescript',
-  'nextjs',
-  'figma',
-  'nodejs',
-  'vercel',
-  'tailwind',
-  'docker',
-  'flyio',
+  "typescript",
+  "nextjs",
+  "figma",
+  "nodejs",
+  "vercel",
+  "tailwind",
+  "docker",
+  "flyio",
+  "test",
+  "rrrr",
 ];
 
 export default async function AboutPage() {
   const allProjects = await getAllProjects();
   const allArticles = await getAllArticles();
   const currentlyBuilding = allProjects.filter((p) =>
-    ['echo-ui', 'justos'].includes(p.slug),
+    ["echo-ui", "justos"].includes(p.slug),
   );
   const latestArticles = allArticles.slice(0, 3);
 
